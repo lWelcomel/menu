@@ -1,0 +1,210 @@
+:root {
+    --primary: #27ae60;
+    --bg: #f4f7f6;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Tahoma', sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    direction: rtl;
+    padding-bottom: 100px; /* مساحة لبروز الزر العائم */
+}
+
+header {
+    background: var(--white);
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* الأقسام - سكرول أفقي */
+.categories {
+    display: flex;
+    overflow-x: auto;
+    padding: 10px;
+    gap: 10px;
+    white-space: nowrap;
+    background: var(--white);
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.categories::-webkit-scrollbar { display: none; }
+
+.categories button {
+    background: #eee;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.categories button.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* الشبكة - 3 أصناف في الصف */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    padding: 10px;
+}
+
+.item-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.item-card img {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.item-card h4 { 
+    margin: 8px 0 4px; 
+    font-size: 11px; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.price { 
+    display: block; 
+    color: var(--primary); 
+    font-weight: bold; 
+    margin-bottom: 8px; 
+    font-size: 11px;
+}
+
+.item-card button {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 6px 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+/* --- نظام السلة المنزلقة الجديد --- */
+
+/* الزر العائم (يظهر عند إضافة أصناف) */
+.cart-floating-bar {
+    position: fixed;
+    bottom: 20px;
+    left: 5%;
+    right: 5%;
+    background: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 15px;
+    display: none; /* يظهر عبر JS */
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    z-index: 999;
+    cursor: pointer;
+}
+
+/* خلفية تعتيم عند فتح السلة */
+.overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    z-index: 1000;
+}
+
+/* نافذة السلة (Bottom Sheet) */
+.cart-sheet {
+    position: fixed;
+    bottom: -100%; /* مخفية في البداية */
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    z-index: 1001;
+    transition: bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    max-height: 70vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sheet.active {
+    bottom: 0;
+}
+
+.sheet-header {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sheet-body {
+    padding: 15px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.sheet-footer {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    background: #fafafa;
+}
+
+.btn-send {
+    background: #25D366;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* تنسيق أسطر الأصناف داخل السلة */
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: #fff;
+    cursor: pointer;
+    font-weight: bold;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو الطلب الذكي</title>
+    <link rel="stylesheet" href="PA.CSS">
+</head>
+<body>
+
+    <header>
+        <h2>منيو المطعم</h2>
+    </header>
+
+    <nav class="categories">
+        <button class="cat-btn active" onclick="filterMenu('all', this)">الكل</button>
+        <button class="cat-btn" onclick="filterMenu('burger', this)">برجر</button>
+        <button class="cat-btn" onclick="filterMenu('pizza', this)">بيتزا</button>
+        <button class="cat-btn" onclick="filterMenu('drinks', this)">مشروبات</button>
+        <button class="cat-btn" onclick="filterMenu('Sweets', this)">حلويات</button>
+        <button class="cat-btn" onclick="filterMenu('meat', this)">لحم</button>
+        <button class="cat-btn" onclick="filterMenu('grills', this)">مشويات</button>
+        <button class="cat-btn" onclick="filterMenu('extras', this)">اضافات</button>
+    </nav>
+
+    <section id="menu-container" class="menu-grid">
+    </section>
+
+    <div id="overlay" class="overlay" onclick="toggleCart()"></div>
+
+    <div id="cart-floating" class="cart-floating-bar" onclick="toggleCart()">
+        <div class="cart-info">
+            <span id="floating-total">0</span> ر.ي
+            <small id="items-count-badge"></small>
+        </div>
+        <span class="view-cart-text">عرض السلة 🛒</span>
+    </div>
+
+    <div id="cart-sheet" class="cart-sheet">
+        <div class="sheet-header">
+            <div class="handle"></div> <span class="close-sheet" onclick="toggleCart()">×</span>
+            <h3>طلباتك المختارة</h3>
+        </div>
+        
+        <div id="selected-items-list" class="sheet-body">
+            <p class="empty-msg">السلة فارغة حالياً</p>
+        </div>
+
+        <div class="sheet-footer">
+            <div class="total-row">
+                <span>الإجمالي:</span>
+                <span class="total-price"><b id="total-amount">0</b> ر.ي</span>
+            </div>
+            <button class="btn-send-whatsapp" onclick="sendOrder()">
+                إرسال الطلب عبر واتساب 💬
+            </button>
+        </div>
+    </div>
+
+    <script src="JAVE.JS"></script>
+</body>
+</html>
